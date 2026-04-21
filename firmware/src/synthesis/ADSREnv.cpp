@@ -113,16 +113,16 @@ void ADSREnv::setMultiplier(timeMult mult)
     switch (mult)
     {
     case HIGH_M:
-        timeMultiplier = 0.3f;
-        break;
-    case MID_M:
         timeMultiplier = 1.0f;
         break;
+    case MID_M:
+        timeMultiplier = 3.0f;
+        break;
     case LOW_M:
-        timeMultiplier = 10.0f;
+        timeMultiplier = 30.0f;
         break;
     default:
-        timeMultiplier = 0.3f;
+        timeMultiplier = 1.0f;
         break;
     }
     log_d("%f", timeMultiplier);

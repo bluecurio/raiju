@@ -37,7 +37,7 @@ void Fm2::SetShape(float amount)
     else if (amount >= 0.5f)
     {
         SetFilterAmt(0.0f);
-        SetIndex(fclamp(((amount - 0.5f) * 0.055f), 0.0f, 1.0f));
+        SetIndex(fclamp(((amount - 0.5f) * 2.0f), 0.0f, 1.0f));
     }
 }
 

@@ -54,10 +54,10 @@ void Voice::applyParams()
 {
     Configuration *tParams;
     xQueueReceive(Configuration::parameter_queue, &tParams, 15); // TODO test value
-    mEnvelope.setAttack(fclamp(tParams->mParamStruct.interface[0].value + tParams->mParamStruct.interface[0].cv, 0.01f, 2.0f));
-    mEnvelope.setDecay(fclamp(tParams->mParamStruct.interface[1].value + tParams->mParamStruct.interface[1].cv, 0.01f, 2.0f));
+    mEnvelope.setAttack(fclamp(tParams->mParamStruct.interface[0].value + tParams->mParamStruct.interface[0].cv, 0.01f, 120.0f));
+    mEnvelope.setDecay(fclamp(tParams->mParamStruct.interface[1].value + tParams->mParamStruct.interface[1].cv, 0.01f, 120.0f));
     mEnvelope.setSustain(tParams->mParamStruct.interface[2].value + tParams->mParamStruct.interface[2].cv);
-    mEnvelope.setRelease(fclamp(tParams->mParamStruct.interface[3].value + tParams->mParamStruct.interface[3].cv, 0.01f, 2.0f));
+    mEnvelope.setRelease(fclamp(tParams->mParamStruct.interface[3].value + tParams->mParamStruct.interface[3].cv, 0.01f, 120.0f));
     // TODO better curve
     mEnvelope.setShape(1.0f - fclamp(tParams->mParamStruct.interface[8].value * tParams->mParamStruct.interface[8].value));
     //  PITCH ENVELOPE

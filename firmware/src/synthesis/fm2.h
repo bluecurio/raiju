@@ -68,7 +68,7 @@ namespace daisysp
     Oscillator car_, mod_;
 
   private:
-    static constexpr float kIdxScalar = 0.2f;
+    static constexpr float kIdxScalar = 10.0f;
     static constexpr float kIdxScalarRecip = 1.f / kIdxScalar;
 
     Svf filter;
